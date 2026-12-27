@@ -13,12 +13,19 @@ needs, run it in production — and open-source the tooling along the way.
 - 🏗️ Running a private cloud on **Proxmox VE + TrueNAS SCALE + OPNsense**, with HA and off-site backup
 - 🔐 Building **privacy-by-design** software: keys and documents stay on the user's device
 - 🤖 Putting **AI agents** to work on real operations: SOC, support, sales and QA
-- 🧩 Contributing fixes back upstream: Proxmox VE, TrueNAS storage plugin, PegaProx
+- 🧩 Contributing back upstream: fixes for Proxmox VE, the TrueNAS storage plugin and PegaProx; bug analysis for DRBD
 
 ## What I'm working on
 
+- **IDK Duarca.** Highly available distributed storage for Proxmox VE: every disk lives on two servers, and VMs
+  keep running when one fails. Built on DRBD, LINSTOR and NVMe-oF. In the lab, a single failure pauses 100 disks for
+  about two seconds. In development, not in production yet.
+- **DRBD reliability.** Testing storage failover the hard way and reporting what breaks, with the cause:
+  [#158](https://github.com/LINBIT/drbd/issues/158#issuecomment-8124705018),
+  [#180](https://github.com/LINBIT/drbd/issues/180) and [#181](https://github.com/LINBIT/drbd/issues/181).
+- **RustIDK.** Self-hosted remote support on top of RustDesk, with its own management console.
 - **TrueNAS ↔ Proxmox storage.** My fork of the official plugin adds iSCSI CHAP fixes, **NVMe/TCP**
-  and snapshot import. Current release: `v2.1.23-alpha1+idk21`. It runs in production and ships as signed
+  and snapshot import. Current release: `v2.1.24-beta4+idk25`. It runs in production and ships as signed
   APT packages.
 - **firmar.ec.** An open-source PDF signer and verifier for Ecuador, with PAdES up to **B-LTA**,
   that runs entirely in the browser.
@@ -59,6 +66,7 @@ Products built and run inside the company:
 
 | Product | What it is |
 |---|---|
+| [RustIDK](https://rust.idkmanager.com) | Self-hosted remote access and support, built on RustDesk |
 | [IDKsentinel](https://idksentinel.com) | Managed SOC with AI agents, built for LATAM |
 | [Adualis](https://adualis.com) | Customs-broker SaaS for ECUAPASS |
 | [3tap](https://3tap.ec) | Electronic invoicing for Ecuador's tax authority (SRI) |
